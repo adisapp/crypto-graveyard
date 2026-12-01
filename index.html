@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crypto Graveyard — Dead coins get a tombstone</title>
+<meta name="description" content="Check whether a crypto token is alive or dead. A haunted graveyard for dead memecoins, built with Kiro for Kiroween 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;600;800&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <div class="moon"></div>
+  <div class="fog f1"></div>
+  <div class="fog f2"></div>
+  <svg class="trees" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M40 220 L60 140 L52 140 L78 90 L70 90 L96 40 L88 40 L104 10 L98 10 L110 0 L116 0 L108 12 L118 12 L104 44 L114 44 L88 96 L96 96 L66 150 L74 150 L58 220 Z" fill="#0a0616"/>
+    <path d="M1140 220 L1122 150 L1132 150 L1108 96 L1118 96 L1092 44 L1102 44 L1088 12 L1096 12 L1082 0 L1076 0 L1088 10 L1080 10 L1094 40 L1086 40 L1112 90 L1104 90 L1128 140 L1120 140 L1136 220 Z" fill="#0a0616"/>
+  </svg>
+  <div class="ground"></div>
+</div>
+
+<main>
+  <header class="hero">
+    <p class="eyebrow">🎃 Kiroween 2026 · Costume Contest</p>
+    <h1>Crypto Graveyard</h1>
+    <p class="tagline">Every dead memecoin deserves a proper burial. Dig one up and read its autopsy.</p>
+  </header>
+
+  <section class="dig" aria-label="Check a token">
+    <form id="dig-form">
+      <label for="token-input">Token contract address, name, or symbol</label>
+      <div class="dig-row">
+        <input id="token-input" type="text" placeholder="0x… address, or a name like PEPE" autocomplete="off" spellcheck="false">
+        <select id="chain-select" aria-label="Preferred chain">
+          <option value="bsc" selected>BSC</option>
+          <option value="ethereum">Ethereum</option>
+          <option value="base">Base</option>
+          <option value="solana">Solana</option>
+        </select>
+        <button id="dig-btn" type="submit">Dig Up 🪦</button>
+      </div>
+      <p class="hint">We check live DEX data from DexScreener (free, no key). Try WBNB on BSC to see a token that is still breathing.</p>
+    </form>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div id="pick-list" class="pick-list" hidden></div>
+  </section>
+
+  <section id="result" class="result" aria-live="polite" hidden>
+    <p class="result-kicker">Autopsy report</p>
+    <h2 id="result-name">—</h2>
+    <p id="result-meta" class="result-meta">—</p>
+    <p id="result-verdict" class="verdict">—</p>
+    <p id="result-cause" class="cause">—</p>
+    <dl id="result-numbers" class="numbers"></dl>
+    <p id="result-note" class="note" hidden></p>
+    <p class="footnote">Verdict based on live DEX data from DexScreener — not a security audit.</p>
+  </section>
+
+  <section id="certificate" class="certificate" aria-label="Death certificate" hidden>
+    <h3>☠️ Death Certificate ☠️</h3>
+    <p id="cert-body" class="cert-body"></p>
+    <p id="cert-date" class="cert-date"></p>
+    <div class="cert-actions">
+      <button id="copy-cert" type="button">Copy certificate text</button>
+      <a id="share-x" class="share-x" href="#" target="_blank" rel="noopener">Share on X</a>
+    </div>
+    <p id="copy-msg" class="copy-msg" role="status"></p>
+  </section>
+
+  <section class="graveyard" aria-label="The graveyard">
+    <h2>The Graveyard</h2>
+    <p class="graveyard-sub">Every token you dig up gets buried here. Click a tombstone to check it again.</p>
+    <div id="graves" class="graves"></div>
+    <p id="empty-grave" class="empty-grave">🕳️ No souls buried yet — dig up your first token.</p>
+  </section>
+
+  <footer>
+    <p>Data: <a href="https://dexscreener.com" target="_blank" rel="noopener">DexScreener</a> public API · Built with <a href="https://kiro.dev" target="_blank" rel="noopener">Kiro</a> for Kiroween 2026 · Verdicts use liquidity, volume, trades and price change only — never a security audit.</p>
+  </footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
